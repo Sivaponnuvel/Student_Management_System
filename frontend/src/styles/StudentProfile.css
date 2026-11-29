@@ -1,0 +1,539 @@
+
+/* Main Dashboard */
+
+.student-dashboard {
+    display: flex;
+    min-height: 100vh;
+    background-color: #f4f7fc;
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+
+.student-sidebar {
+    width: 250px;
+    min-width: 250px;
+    background-color: #102a56;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 18px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 700;
+    padding: 5px 8px 30px;
+}
+
+.sidebar-brand i {
+    font-size: 28px;
+    color: #72b5ff;
+}
+
+/* Sidebar Profile */
+
+.sidebar-profile {
+    text-align: center;
+    padding: 20px 10px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+.sidebar-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background-color: #244b80;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto auto 12px;
+}
+
+.sidebar-avatar i {
+    font-size: 34px;
+}
+
+.sidebar-profile h5 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.sidebar-profile p {
+    color: #b8c9df;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Sidebar Navigation */
+
+.sidebar-nav {
+    margin-top: 30px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    color: #c5d3e6;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar-link i {
+    font-size: 19px;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background-color: #24518a;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.logout-link:hover {
+    background-color: #a93232;
+}
+
+/* Main Content */
+
+.student-main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+
+.student-topbar {
+    background-color: white;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e7ebf1;
+}
+
+.student-topbar h4 {
+    color: #17345e;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.student-topbar p {
+    color: #8290a3;
+    font-size: 13px;
+    margin: 0;
+}
+
+.topbar-user {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #344b6a;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.topbar-user i {
+    font-size: 25px;
+}
+
+/* Content */
+
+.student-content {
+    padding: 30px 35px;
+    flex: 1;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h3 {
+    color: #17345e;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.page-heading p {
+    color: #7e8da2;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Profile Card */
+
+.student-profile-card,
+.department-card {
+    background-color: white;
+    border-radius: 12px;
+    border: 1px solid #e8edf4;
+    box-shadow: 0 3px 15px rgba(25, 55, 90, 0.04);
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.profile-banner {
+    height: 115px;
+    background: linear-gradient(120deg, #17447e, #347fca);
+}
+
+.profile-main-info {
+    display: flex;
+    align-items: center;
+    padding: 0 30px 20px;
+    margin-top: -42px;
+    gap: 18px;
+}
+
+.profile-avatar {
+    width: 90px;
+    height: 90px;
+    border: 5px solid white;
+    border-radius: 50%;
+    background-color: #e4efff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #245c9c;
+}
+
+.profile-avatar i {
+    font-size: 48px;
+}
+
+.profile-name {
+    padding-top: 38px;
+}
+
+.profile-name h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #17345e;
+    margin-bottom: 5px;
+}
+
+.profile-name p {
+    color: #8492a5;
+    font-size: 13px;
+    margin: 0;
+}
+
+.profile-name p i {
+    margin-right: 7px;
+}
+
+.student-status {
+    margin-left: auto;
+    margin-top: 35px;
+    background-color: #e6f7ee;
+    color: #198754;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.student-status i {
+    margin-right: 6px;
+}
+
+/* Profile Details */
+
+.profile-details {
+    padding: 15px 30px 30px;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 25px;
+}
+
+.section-title i {
+    font-size: 21px;
+    color: #347fca;
+}
+
+.section-title h5 {
+    color: #1e385e;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 35px;
+}
+
+.info-item label,
+.department-info label {
+    display: block;
+    color: #8794a7;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.info-item p {
+    color: #293e5d;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Department Card */
+
+.department-card {
+    padding: 25px 30px;
+}
+
+.department-card .section-title {
+    margin-bottom: 20px;
+}
+
+.department-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #f5f9ff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.department-icon {
+    width: 60px;
+    height: 60px;
+    min-width: 60px;
+    border-radius: 12px;
+    background-color: #e1edff;
+    color: #2866a8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.department-icon i {
+    font-size: 28px;
+}
+
+.department-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.department-select {
+    max-width: 300px;
+    margin-top: 5px;
+    border: 1px solid #d6e0ed;
+    color: #344b6a;
+    font-size: 14px;
+    padding: 10px 12px;
+}
+
+.department-select:focus {
+    border-color: #347fca;
+    box-shadow: 0 0 0 3px rgba(52, 127, 202, 0.12);
+}
+
+.department-info p {
+    color: #8794a7;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
+
+.department-actions {
+    display: flex;
+    align-items: center;
+}
+
+.save-department-btn {
+    background-color: #2467ad;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.save-department-btn:hover {
+    background-color: #174b84;
+    color: white;
+}
+
+.save-department-btn i {
+    margin-right: 6px;
+}
+
+/* Footer */
+
+.student-footer {
+    padding: 18px 35px;
+    text-align: center;
+    color: #8a98aa;
+    font-size: 12px;
+    border-top: 1px solid #e7ebf1;
+    background-color: white;
+}
+
+/* Responsive Design */
+
+@media (max-width: 992px) {
+
+    .student-sidebar {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .student-content {
+        padding: 25px 20px;
+    }
+
+    .student-topbar {
+        padding: 18px 20px;
+    }
+
+    .department-content {
+        flex-wrap: wrap;
+    }
+
+    .department-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .student-dashboard {
+        flex-direction: column;
+    }
+
+    .student-sidebar {
+        width: 100%;
+        min-width: 100%;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-profile {
+        display: none;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+    }
+
+    .sidebar-link {
+        margin-bottom: 0;
+    }
+
+    .sidebar-bottom {
+        margin-top: 10px;
+    }
+
+    .student-topbar {
+        padding: 15px;
+    }
+
+    .student-topbar h4 {
+        font-size: 17px;
+    }
+
+    .topbar-user span {
+        display: none;
+    }
+
+    .student-content {
+        padding: 20px 15px;
+    }
+
+    .profile-main-info {
+        padding: 0 15px 20px;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+        width: 75px;
+        height: 75px;
+    }
+
+    .profile-avatar i {
+        font-size: 38px;
+    }
+
+    .profile-name h4 {
+        font-size: 16px;
+    }
+
+    .profile-name {
+        padding-top: 35px;
+    }
+
+    .student-status {
+        margin: 0 0 0 auto;
+    }
+
+    .profile-details {
+        padding: 15px;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .department-card {
+        padding: 20px 15px;
+    }
+
+    .department-content {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .department-info {
+        width: calc(100% - 75px);
+    }
+
+    .department-select {
+        max-width: 100%;
+    }
+
+    .department-actions {
+        width: 100%;
+    }
+
+    .save-department-btn {
+        width: 100%;
+    }
+
+    .student-footer {
+        padding: 15px;
+    }
+}

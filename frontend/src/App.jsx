@@ -5,6 +5,7 @@ import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import StudentRegister from './pages/StudentRegister'
 import Login from './pages/Login'
 import TeacherRegister from './pages/TeacherRegister'
+import StudentProfile from './pages/StudentProfile'
 
 
 function App() {
@@ -16,6 +17,7 @@ function App() {
         <Route path='/student/register' element={<StudentRegister />}/>
         <Route path='/teacher/register' element={<TeacherRegister />}/>
         <Route path='/login' element={<Login />}/>
+        <Route path="/student/profile" element={<StudentProfile />} />
       </Routes>
     </BrowserRouter>
   )

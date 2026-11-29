@@ -1,0 +1,216 @@
+
+import React, { useState } from 'react';
+import '../styles/StudentProfile.css';
+
+function StudentProfile() {
+
+    return (
+        <div className="student-dashboard">
+
+            {/* Sidebar */}
+
+            <aside className="student-sidebar">
+
+                <div className="sidebar-brand">
+                    <i className="bi bi-mortarboard-fill"></i>
+                    <span>Student Portal</span>
+                </div>
+
+                <div className="sidebar-profile">
+                    <div className="sidebar-avatar">
+                        <i className="bi bi-person-fill"></i>
+                    </div>
+
+                    <h5>Sivaponnuvel</h5>
+                    <p>Student</p>
+                </div>
+
+                <nav className="sidebar-nav">
+
+                    <a href="#profile" className="sidebar-link active">
+                        <i className="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a href="#department" className="sidebar-link">
+                        <i className="bi bi-building"></i>
+                        <span>My Department</span>
+                    </a>
+
+                </nav>
+
+                <div className="sidebar-bottom">
+                    <a href="/login" className="sidebar-link logout-link">
+                        <i className="bi bi-box-arrow-left"></i>
+                        <span>Logout</span>
+                    </a>
+                </div>
+
+            </aside>
+
+
+            {/* Main Content */}
+
+            <main className="student-main-content">
+
+                {/* Top Header */}
+
+                <header className="student-topbar">
+                    <div>
+                        <h4>Student Dashboard</h4>
+                        <p>Welcome back, Sivaponnuvel!</p>
+                    </div>
+
+                    <div className="topbar-user">
+                        <i className="bi bi-person-circle"></i>
+                        <span>siva21</span>
+                    </div>
+                </header>
+
+
+                {/* Profile Section */}
+
+                <section className="student-content">
+
+                    <div className="page-heading" id="profile">
+                        <h3>My Profile</h3>
+                        <p>View your personal information and academic details.</p>
+                    </div>
+
+
+                    {/* Profile Card */}
+
+                    <div className="student-profile-card">
+
+                        <div className="profile-banner"></div>
+
+                        <div className="profile-main-info">
+
+                            <div className="profile-avatar">
+                                <i className="bi bi-person-fill"></i>
+                            </div>
+
+                            <div className="profile-name">
+                                <h4>Sivaponnuvel</h4>
+                                <p>
+                                    <i className="bi bi-person-badge"></i>
+                                    siva21
+                                </p>
+                            </div>
+
+                            <span className="student-status">
+                                <i className="bi bi-check-circle-fill"></i>
+                                Active Student
+                            </span>
+
+                        </div>
+
+
+                        {/* Personal Information */}
+
+                        <div className="profile-details">
+
+                            <div className="section-title">
+                                <i className="bi bi-person-lines-fill"></i>
+                                <h5>Personal Information</h5>
+                            </div>
+
+                            <div className="profile-info-grid">
+
+                                <div className="info-item">
+                                    <label>Full Name</label>
+                                    <p>Sivaponnuvel</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Username</label>
+                                    <p>siva21</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Father's Name</label>
+                                    <p>Shanmugam</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Mother's Name</label>
+                                    <p>Venkateshwari</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Email Address</label>
+                                    <p>siva@gmail.com</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Date of Birth</label>
+                                    <p>2003-12-21</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Gender</label>
+                                    <p>Male</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    {/* Department Section */}
+
+                    <div className="department-card" id="department">
+
+                        <div className="section-title">
+                            <i className="bi bi-building"></i>
+                            <h5>Department Selection</h5>
+                        </div>
+
+                        <div className="department-content">
+
+                            <div className="department-icon">
+                                <i className="bi bi-mortarboard-fill"></i>
+                            </div>
+
+                            <div className="department-info">
+                                <label>Select Your Department</label>
+
+                                <select className="form-select department-select" defaultValue="">
+                                    <option value="" disabled>
+                                        Choose your department
+                                    </option>
+
+                                    <option value="Science">Science</option>
+                                    <option value="Commerce">Commerce</option>
+                                    <option value="Arts">Arts</option>
+                                </select>
+
+                                <p>Please select your academic department</p>
+                            </div>
+
+                            <div className="department-actions">
+                                <button className="btn save-department-btn" type="button">
+                                    <i className="bi bi-check-lg"></i>
+                                    Submit
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <footer className="student-footer">
+                    © 2026 Student Management System. All rights reserved.
+                </footer>
+
+            </main>
+
+        </div>
+    );
+}
+
+export default StudentProfile;
