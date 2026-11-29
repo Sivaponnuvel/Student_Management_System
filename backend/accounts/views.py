@@ -28,7 +28,18 @@ def student_login(request):
     if user.password != password:
         return Response({"message": "Invalid Password"}, status=status.HTTP_400_BAD_REQUEST)
 
-    return Response({"message": "Student Login Successful"}, status=status.HTTP_200_OK)
+    return Response({"message": "Student Login Successful",
+                     "student": {
+                         "id": user.id,
+                         "username": user.username,
+                         "fullname": user.fullname,
+                         "fathername": user.fathername,
+                         "mothername": user.mothername,
+                         "email": user.email,
+                         "dob": user.dob,
+                         "gender": user.gender
+                     }
+                     }, status=status.HTTP_200_OK)
 
 @api_view(['POST'])
 def teacher_register(request):
