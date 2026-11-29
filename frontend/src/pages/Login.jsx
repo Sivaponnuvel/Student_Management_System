@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import '../styles/Login.css'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import axios from 'axios'
 
 function Login() {
@@ -25,6 +25,8 @@ function Login() {
     })
   }
 
+  const navigate = useNavigate();
+
   const handleSubmit = async (e) =>{
     e.preventDefault();
 
@@ -44,8 +46,23 @@ function Login() {
             password: formdata.password
           }
       )
-      // show the success message
-      alert(response.data.message);
+      
+      if(formdata.role === "student"){
+        // store logged-in student details
+        localStorage.setItem(
+          'student', JSON.stringify(response.data.student)
+        );
+
+        // show success message alert
+        alert(response.data.message);
+
+        // Navigate to student profile
+        navigate("/student/profile")
+
+      } else {
+        // keep the teacher login behaviour
+        alert(response.data.message);
+      }
 
       // clear the form data after successful login
       setFormdata({
