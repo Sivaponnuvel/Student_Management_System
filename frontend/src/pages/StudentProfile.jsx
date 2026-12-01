@@ -13,7 +13,7 @@ function StudentProfile() {
         return text?.charAt(0).toUpperCase() + text?.slice(1);
     };
 
-    const [departments,  setDepartments] = useState([]);
+    const [departments, setDepartments] = useState([]);
 
     const fetchDepartments = async () => {
         try {
@@ -211,9 +211,11 @@ function StudentProfile() {
                                         Choose your department
                                     </option>
 
-                                    <option value="Science">Science</option>
-                                    <option value="Commerce">Commerce</option>
-                                    <option value="Arts">Arts</option>
+                                    {departments.map((department) => (
+                                        <option key={department.id} value={department.id}>
+                                            {department.name} ({department.section})
+                                        </option>
+                                    ))}
                                 </select>
 
                                 <p>Please select your academic department</p>
