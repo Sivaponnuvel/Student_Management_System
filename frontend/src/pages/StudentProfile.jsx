@@ -14,6 +14,8 @@ function StudentProfile() {
     };
 
     const [departments, setDepartments] = useState([]);
+    const [selectedDepartment, setSelectedDepartment] = useState("");
+    const [hasDepartment, setHasDepartment] = useState(false);
 
     const fetchDepartments = async () => {
         try {
@@ -25,6 +27,31 @@ function StudentProfile() {
             
         } catch (error) {
             console.log("Error fetching departments:", error);
+        }
+    };
+
+    const fetchStudentDepartment = async () => {
+        try {
+            const studentDepartmentResponse = await axios.get(
+                "http://127.0.0.1:8000/api/departments/student/department/",
+                {
+                    params: {
+                        student_id : student.id
+                    }
+                }
+            );
+
+            setSelectedDepartment(studentDepartmentResponse.data.department);
+            setHasDepartment(true);
+
+        } catch (error) {
+            if(error.response?.status === 404){
+                setSelectedDepartment("");
+                setHasDepartment(false);
+            }
+            else{
+                console.log("Error fetching student department:", error);
+            }
         }
     };
 
@@ -204,21 +231,31 @@ function StudentProfile() {
                             </div>
 
                             <div className="department-info">
-                                <label>Select Your Department</label>
+                                <label>Your Department</label>
 
-                                <select className="form-select department-select" defaultValue="">
-                                    <option value="" disabled>
-                                        Choose your department
-                                    </option>
+                                {hasDepartment ? (
+                                    <div>
+                                        <p>Department ID: {selectedDepartment}</p>
+                                        <p>You have already selected your department.</p>
+                                    </div>
+                                ) : (
+                                    <>
+                                        <select className="form-select department-select" defaultValue="">
+                                            <option value="" disabled>
+                                                Choose your department
+                                            </option>
 
-                                    {departments.map((department) => (
-                                        <option key={department.id} value={department.id}>
-                                            {department.name} ({department.section})
-                                        </option>
-                                    ))}
-                                </select>
+                                            {departments.map((department) => (
+                                                <option key={department.id} value={department.id}>
+                                                    {department.name} ({department.section})
+                                                </option>
+                                            ))}
+                                        </select>
 
-                                <p>Please select your academic department</p>
+                                        <p>Please select your academic department</p>
+                                    </>
+                                )}
+
                             </div>
 
                             <div className="department-actions">
