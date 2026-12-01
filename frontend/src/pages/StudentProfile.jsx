@@ -1,13 +1,21 @@
 
 import React, { useState } from 'react';
 import '../styles/StudentProfile.css';
+import { useNavigate } from 'react-router-dom';
 
 function StudentProfile() {
+
+    const navigate = useNavigate();
 
     const student = JSON.parse(localStorage.getItem("student") || "null");
     const capitalize = (text) => {
         return text?.charAt(0).toUpperCase() + text?.slice(1);
     };
+
+    const handleLogout = () => {
+        localStorage.removeItem('student');
+        navigate("/login")
+    }
 
     return (
         <div className="student-dashboard">
@@ -45,10 +53,10 @@ function StudentProfile() {
                 </nav>
 
                 <div className="sidebar-bottom">
-                    <a href="/login" className="sidebar-link logout-link">
+                    <button type='button' className="sidebar-link logout-link" onClick={handleLogout}>
                         <i className="bi bi-box-arrow-left"></i>
                         <span>Logout</span>
-                    </a>
+                    </button>
                 </div>
 
             </aside>
