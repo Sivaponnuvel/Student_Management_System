@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import '../styles/StudentProfile.css';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 function StudentProfile() {
 
@@ -10,6 +11,21 @@ function StudentProfile() {
     const student = JSON.parse(localStorage.getItem("student") || "null");
     const capitalize = (text) => {
         return text?.charAt(0).toUpperCase() + text?.slice(1);
+    };
+
+    const [departments,  setDepartments] = useState([]);
+
+    const fetchDepartments = async () => {
+        try {
+            const departmentResponse = await axios.get(
+                "http://127.0.0.1:8000/api/departments/"
+            );
+
+            setDepartments(departmentResponse.data);
+            
+        } catch (error) {
+            console.log("Error fetching departments:", error);
+        }
     };
 
     const handleLogout = () => {
