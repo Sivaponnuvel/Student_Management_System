@@ -1,5 +1,5 @@
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../styles/StudentProfile.css';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
@@ -54,6 +54,11 @@ function StudentProfile() {
             }
         }
     };
+
+    useEffect(() => {
+        fetchDepartments();
+        fetchStudentDepartment();
+    }, []);
 
     const handleLogout = () => {
         localStorage.removeItem('student');
