@@ -285,7 +285,7 @@ function StudentProfile() {
                                     </div>
                                 ) : (
                                     <>
-                                        <select className="form-select department-select" defaultValue="">
+                                        <select className="form-select department-select" value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)}>
                                             <option value="" disabled>
                                                 Choose your department
                                             </option>
@@ -304,11 +304,15 @@ function StudentProfile() {
                             </div>
 
                             <div className="department-actions">
-                                <button className="btn save-department-btn" type="button">
+                                <button className="btn save-department-btn" type="button" onClick={handleDepartmentSubmit}>
                                     <i className="bi bi-check-lg"></i>
                                     Submit
                                 </button>
                             </div>
+
+                            {departmentMessage && (
+                                <p>{departmentMessage}</p>
+                            )}
 
                         </div>
 
