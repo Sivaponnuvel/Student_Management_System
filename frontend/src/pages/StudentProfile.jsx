@@ -16,6 +16,7 @@ function StudentProfile() {
     const [departments, setDepartments] = useState([]);
     const [selectedDepartment, setSelectedDepartment] = useState("");
     const [hasDepartment, setHasDepartment] = useState(false);
+    const [departmentMessage, setDepartmentMessage] = useState("");
 
     const fetchDepartments = async () => {
         try {
@@ -54,6 +55,45 @@ function StudentProfile() {
             }
         }
     };
+
+    const handleDepartmentSubmit = async () => {
+        if (!selectedDepartment){
+            setDepartmentMessage("Please select a department.");
+            return;
+        }
+
+        const departmentData = {
+            student: student.id,
+            department: selectedDepartment
+        };
+
+        try {
+            
+            let response;
+
+            if (hasDepartment){
+                response = await axios.put(
+                    "http://127.0.0.1:8000/api/departments/student/department/",
+                    departmentData
+                );
+            } 
+            else{
+                response = await axios.post(
+                    "http://127.0.0.1:8000/api/departments/student/department/",
+                    departmentData
+                );
+            }
+
+            setHasDepartment(true);
+            setDepartmentMessage(response.data.message)
+        } catch (error) {
+            console.log("Error saving department:", error);
+
+            setDepartmentMessage(
+                error.response?.data?.message || "Department selection failed."
+            );
+        }
+    }
 
     useEffect(() => {
         fetchDepartments();
