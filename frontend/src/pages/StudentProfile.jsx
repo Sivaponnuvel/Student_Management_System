@@ -17,6 +17,7 @@ function StudentProfile() {
     const [selectedDepartment, setSelectedDepartment] = useState("");
     const [hasDepartment, setHasDepartment] = useState(false);
     const [departmentMessage, setDepartmentMessage] = useState("");
+    const [isEditingDepartment, setIsEditingDepartment] = useState(false);
 
     const fetchDepartments = async () => {
         try {
@@ -85,6 +86,7 @@ function StudentProfile() {
             }
 
             setHasDepartment(true);
+            setIsEditingDepartment(false);
             setDepartmentMessage(response.data.message)
         } catch (error) {
             console.log("Error saving department:", error);
@@ -278,10 +280,11 @@ function StudentProfile() {
                             <div className="department-info">
                                 <label>Your Department</label>
 
-                                {hasDepartment ? (
+                                {hasDepartment && !isEditingDepartment ? (
                                     <div>
-                                        <p>Department ID: {selectedDepartment}</p>
-                                        <p>You have already selected your department.</p>
+                                        <p>{departments.find ((department) => department.id === Number(selectedDepartment))?.name || "Loading Department..." }</p>
+
+                                        <button type='button' className='btn btn-primary' onClick={() => setIsEditingDepartment(true)}>Edit Department</button>
                                     </div>
                                 ) : (
                                     <>
@@ -306,7 +309,7 @@ function StudentProfile() {
                             <div className="department-actions">
                                 <button className="btn save-department-btn" type="button" onClick={handleDepartmentSubmit}>
                                     <i className="bi bi-check-lg"></i>
-                                    Submit
+                                    {hasDepartment ? "Update": "Submit"}
                                 </button>
                             </div>
 
