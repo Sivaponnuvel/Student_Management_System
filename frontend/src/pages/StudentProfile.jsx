@@ -312,6 +312,15 @@ function StudentProfile() {
                                         <i className="bi bi-check-lg"></i>
                                         {hasDepartment ? "Update": "Submit"}
                                     </button>
+                                    {hasDepartment && isEditingDepartment && (
+                                        <button type='button' className="btn btn-secondary" onClick={() => {
+                                            setIsEditingDepartment(false);
+                                            fetchStudentDepartment();
+                                            setDepartmentMessage("");
+                                        }}>
+                                            Cancel
+                                        </button>
+                                    )}
                                 </div>
                             )}
 
