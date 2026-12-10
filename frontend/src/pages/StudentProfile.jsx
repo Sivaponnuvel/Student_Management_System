@@ -304,7 +304,7 @@ function StudentProfile() {
                                     <div>
                                         <p>{departments.find ((department) => department.id === Number(selectedDepartment))?.name || "Loading Department..." }</p>
 
-                                        <button type='button' className='btn btn-primary' onClick={() => {setIsEditingDepartment(true); setIsConfirmed(false); setDepartmentMessage("");}}>Edit Department</button>
+                                        <button type='button' className='btn btn-primary' onClick={() => {setIsEditingDepartment(true); setIsConfirmed(false); setDepartmentMessage("");}}><i className="bi bi-pencil-square"></i>   Edit Department</button>
                                     </div>
                                 ) : (
                                     <>
@@ -320,14 +320,14 @@ function StudentProfile() {
                                             ))}
                                         </select>
 
-                                        <p>Please select your academic department</p>
+                                        <p className="department-hint">Please select your academic department</p>
                                     </>
                                 )}
 
                             </div>
 
                             {(!hasDepartment || isEditingDepartment) && (
-                                <div className="form-check mt-3">
+                                <div className="form-check department-confirmation">
                                     <input
                                         type="checkbox"
                                         className="form-check-input"
@@ -364,7 +364,10 @@ function StudentProfile() {
                             )}
 
                             {departmentMessage && (
-                                <p>{departmentMessage}</p>
+                                <div className="department-message" role="status">
+                                    <i className="bi bi-info-circle-fill"></i>
+                                    <span>{departmentMessage}</span>
+                                </div>
                             )}
 
                         </div>
