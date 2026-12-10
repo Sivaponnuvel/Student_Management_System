@@ -93,7 +93,7 @@ function StudentProfile() {
             }
 
             setHasDepartment(true);
-            setOrigianlDepartment(selectedDepartment);
+            setOriginalDepartment(selectedDepartment);
             setIsEditingDepartment(false);
             setDepartmentMessage(response.data.message);
         } catch (error) {
@@ -109,6 +109,16 @@ function StudentProfile() {
         fetchDepartments();
         fetchStudentDepartment();
     }, []);
+    
+    useEffect(() => {
+        if (departmentMessage) {
+            const timer = setTimeout(() => {
+                setDepartmentMessage("");
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [departmentMessage])
 
     const handleLogout = () => {
         localStorage.removeItem('student');
