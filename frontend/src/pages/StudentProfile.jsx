@@ -18,6 +18,7 @@ function StudentProfile() {
     const [hasDepartment, setHasDepartment] = useState(false);
     const [departmentMessage, setDepartmentMessage] = useState("");
     const [isEditingDepartment, setIsEditingDepartment] = useState(false);
+    const [originalDepartment, setOriginalDepartment] = useState("");
 
     const fetchDepartments = async () => {
         try {
@@ -44,6 +45,7 @@ function StudentProfile() {
             );
 
             setSelectedDepartment(studentDepartmentResponse.data.department);
+            setOriginalDepartment(studentDepartmentResponse.data.department);
             setHasDepartment(true);
 
         } catch (error) {
@@ -60,6 +62,11 @@ function StudentProfile() {
     const handleDepartmentSubmit = async () => {
         if (!selectedDepartment){
             setDepartmentMessage("Please select a department.");
+            return;
+        }
+
+        if (hasDepartment && Number(selectedDepartment) === Number(originalDepartment)) {
+            setDepartmentMessage("You have already selected this department.");
             return;
         }
 
@@ -86,6 +93,7 @@ function StudentProfile() {
             }
 
             setHasDepartment(true);
+            setOrigianlDepartment(selectedDepartment);
             setIsEditingDepartment(false);
             setDepartmentMessage(response.data.message);
         } catch (error) {
