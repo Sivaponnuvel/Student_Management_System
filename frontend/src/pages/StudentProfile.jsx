@@ -87,7 +87,7 @@ function StudentProfile() {
 
             setHasDepartment(true);
             setIsEditingDepartment(false);
-            setDepartmentMessage(response.data.message)
+            setDepartmentMessage(response.data.message);
         } catch (error) {
             console.log("Error saving department:", error);
 
@@ -305,13 +305,15 @@ function StudentProfile() {
                                 )}
 
                             </div>
-
-                            <div className="department-actions">
-                                <button className="btn save-department-btn" type="button" onClick={handleDepartmentSubmit}>
-                                    <i className="bi bi-check-lg"></i>
-                                    {hasDepartment ? "Update": "Submit"}
-                                </button>
-                            </div>
+                            
+                            {(!hasDepartment || isEditingDepartment) && (
+                                <div className="department-actions">
+                                    <button className="btn save-department-btn" type="button" onClick={handleDepartmentSubmit}>
+                                        <i className="bi bi-check-lg"></i>
+                                        {hasDepartment ? "Update": "Submit"}
+                                    </button>
+                                </div>
+                            )}
 
                             {departmentMessage && (
                                 <p>{departmentMessage}</p>
