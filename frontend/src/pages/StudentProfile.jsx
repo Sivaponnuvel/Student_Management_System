@@ -19,6 +19,7 @@ function StudentProfile() {
     const [departmentMessage, setDepartmentMessage] = useState("");
     const [isEditingDepartment, setIsEditingDepartment] = useState(false);
     const [originalDepartment, setOriginalDepartment] = useState("");
+    const [isConfirmed, setIsConfirmed] = useState(false);
 
     const fetchDepartments = async () => {
         try {
@@ -95,6 +96,7 @@ function StudentProfile() {
             setHasDepartment(true);
             setOriginalDepartment(selectedDepartment);
             setIsEditingDepartment(false);
+            setIsConfirmed(false);
             setDepartmentMessage(response.data.message);
         } catch (error) {
             console.log("Error saving department:", error);
@@ -306,7 +308,7 @@ function StudentProfile() {
                                     </div>
                                 ) : (
                                     <>
-                                        <select className="form-select department-select" value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)}>
+                                        <select className="form-select department-select" value={selectedDepartment} onChange={(e) => {setSelectedDepartment(e.target.value); setIsConfirmed(false); setDepartmentMessage("")}}>
                                             <option value="" disabled>
                                                 Choose your department
                                             </option>
@@ -323,10 +325,29 @@ function StudentProfile() {
                                 )}
 
                             </div>
+
+                            {(!hasDepartment || isEditingDepartment) && (
+                                <div className="form-check mt-3">
+                                    <input
+                                        type="checkbox"
+                                        className="form-check-input"
+                                        id="departmentConfirmation"
+                                        checked={isConfirmed}
+                                        onChange={(e) => setIsConfirmed(e.target.checked)}
+                                    />
+
+                                    <label
+                                        className="form-check-label"
+                                        htmlFor="departmentConfirmation"
+                                    >
+                                        I confirm the department details are correct.
+                                    </label>
+                                </div>
+                            )}
                             
                             {(!hasDepartment || isEditingDepartment) && (
                                 <div className="department-actions">
-                                    <button className="btn save-department-btn" type="button" onClick={handleDepartmentSubmit}>
+                                    <button className="btn save-department-btn" type="button" onClick={handleDepartmentSubmit} disabled={!isConfirmed || !selectedDepartment}>
                                         <i className="bi bi-check-lg"></i>
                                         {hasDepartment ? "Update": "Submit"}
                                     </button>
