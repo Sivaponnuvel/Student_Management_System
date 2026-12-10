@@ -304,7 +304,7 @@ function StudentProfile() {
                                     <div>
                                         <p>{departments.find ((department) => department.id === Number(selectedDepartment))?.name || "Loading Department..." }</p>
 
-                                        <button type='button' className='btn btn-primary' onClick={() => setIsEditingDepartment(true)}>Edit Department</button>
+                                        <button type='button' className='btn btn-primary' onClick={() => {setIsEditingDepartment(true); setIsConfirmed(false); setDepartmentMessage("");}}>Edit Department</button>
                                     </div>
                                 ) : (
                                     <>
