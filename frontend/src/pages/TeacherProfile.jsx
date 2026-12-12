@@ -1,0 +1,216 @@
+import React from 'react';
+
+function TeacherProfile() {
+
+    return (
+        <div className="teacher-dashboard">
+
+            {/* Sidebar */}
+            <aside className="teacher-sidebar">
+
+                <div className="sidebar-brand">
+                    <i className="bi bi-mortarboard-fill"></i>
+                    <span>Teacher Portal</span>
+                </div>
+
+                <div className="sidebar-profile">
+                    <div className="sidebar-avatar">
+                        <i className="bi bi-person-fill"></i>
+                    </div>
+
+                    <h5>Arun Kumar</h5>
+                    <p>Teacher</p>
+                </div>
+
+                {/* Sidebar Navigation */}
+                <nav className="sidebar-nav">
+                    <a href="#profile" className="sidebar-link active">
+                        <i className="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+                    </a>
+
+                    <a href="#students" className="sidebar-link">
+                        <i className="bi bi-people-fill"></i>
+                        <span>All Students</span>
+                    </a>
+                </nav>
+
+                {/* Logout */}
+                <div className="sidebar-bottom">
+                    <button type="button" className="sidebar-link logout-link">
+                        <i className="bi bi-box-arrow-left"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+
+            </aside>
+
+            {/* Main Content */}
+            <main className="teacher-main-content">
+
+                {/* Top Header */}
+                <header className="teacher-topbar">
+                    <div>
+                        <h4>Teacher Dashboard</h4>
+                        <p>Welcome back, Arun Kumar!</p>
+                    </div>
+
+                    <div className="topbar-user">
+                        <i className="bi bi-person-circle"></i>
+                        <span>arun123</span>
+                    </div>
+                </header>
+
+                <section className="teacher-content">
+
+                    {/* Page Heading */}
+                    <div className="page-heading" id="profile">
+                        <h3>My Profile</h3>
+                        <p>View your personal information and teaching details.</p>
+                    </div>
+
+                    {/* Teacher Profile Card */}
+                    <div className="teacher-profile-card">
+
+                        <div className="profile-banner"></div>
+
+                        <div className="profile-main-info">
+
+                            <div className="profile-avatar">
+                                <i className="bi bi-person-fill"></i>
+                            </div>
+
+                            <div className="profile-name">
+                                <h4>Arun Kumar</h4>
+                                <p>
+                                    <i className="bi bi-person-badge"></i>
+                                    arun123
+                                </p>
+                            </div>
+
+                            <span className="teacher-status">
+                                <i className="bi bi-check-circle-fill"></i>
+                                Active Teacher
+                            </span>
+
+                        </div>
+
+                        {/* Teacher Personal Information */}
+                        <div className="profile-details">
+
+                            <div className="section-title">
+                                <i className="bi bi-person-lines-fill"></i>
+                                <h5>Personal Information</h5>
+                            </div>
+
+                            <div className="profile-info-grid">
+
+                                <div className="info-item">
+                                    <label>Full Name</label>
+                                    <p>Arun Kumar</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Username</label>
+                                    <p>arun123</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Email Address</label>
+                                    <p>arun@gmail.com</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Date of Birth</label>
+                                    <p>1995-05-15</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Gender</label>
+                                    <p>Male</p>
+                                </div>
+
+                                <div className="info-item">
+                                    <label>Teaching Subject</label>
+                                    <p>Mathematics</p>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {/* Students Section */}
+                    
+                    {/* All Students Section */}
+                        <div className="teacher-students-card" id="students">
+
+                            <div className="section-title">
+                                <i className="bi bi-people-fill"></i>
+                                <h5>All Students</h5>
+                            </div>
+
+                            <p className="students-description">
+                                View all registered students and their department details.
+                            </p>
+
+                            <div className="table-responsive">
+                                <table className="table table-hover align-middle">
+
+                                    <thead className="table-light">
+                                        <tr>
+                                            <th>S.No</th>
+                                            <th>Student Name</th>
+                                            <th>Username</th>
+                                            <th>Email Address</th>
+                                            <th>Department</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td>Rahul Kumar</td>
+                                            <td>rahul123</td>
+                                            <td>rahul@gmail.com</td>
+                                            <td>Science</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>2</td>
+                                            <td>Priya</td>
+                                            <td>priya123</td>
+                                            <td>priya@gmail.com</td>
+                                            <td>Commerce</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>3</td>
+                                            <td>Vijay</td>
+                                            <td>vijay123</td>
+                                            <td>vijay@gmail.com</td>
+                                            <td>Arts</td>
+                                        </tr>
+                                    </tbody>
+
+                                </table>
+                            </div>
+
+                        </div>
+
+
+                </section>
+
+                {/* Footer */}
+                <footer className="teacher-footer">
+                    © 2026 Student Management System. All rights reserved.
+                </footer>
+
+            </main>
+
+        </div>
+    );
+}
+
+export default TeacherProfile;

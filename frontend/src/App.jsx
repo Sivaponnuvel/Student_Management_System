@@ -6,6 +6,7 @@ import StudentRegister from './pages/StudentRegister'
 import Login from './pages/Login'
 import TeacherRegister from './pages/TeacherRegister'
 import StudentProfile from './pages/StudentProfile'
+import TeacherProfile from './pages/TeacherProfile'
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
         <Route path='/teacher/register' element={<TeacherRegister />}/>
         <Route path='/login' element={<Login />}/>
         <Route path="/student/profile" element={<StudentProfile />} />
+        <Route path="/teacher/profile" element={<TeacherProfile />} />
       </Routes>
     </BrowserRouter>
   )
