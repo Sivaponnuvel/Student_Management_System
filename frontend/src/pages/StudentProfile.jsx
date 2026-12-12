@@ -6,27 +6,45 @@ import axios from 'axios';
 
 function StudentProfile() {
 
+    // navigate between pages
     const navigate = useNavigate();
 
+    // get the logged-in student details from localStorage
     const student = JSON.parse(localStorage.getItem("student") || "null");
+    // capitalize the first letter of a text
     const capitalize = (text) => {
         return text?.charAt(0).toUpperCase() + text?.slice(1);
     };
 
+    // store the department list
     const [departments, setDepartments] = useState([]);
+
+    // store the selected department ID
     const [selectedDepartment, setSelectedDepartment] = useState("");
+    
+    // check whether the student has already selected a department
     const [hasDepartment, setHasDepartment] = useState(false);
+    
+    // store department success and error messages
     const [departmentMessage, setDepartmentMessage] = useState("");
+    
+    // control the department edit mode
     const [isEditingDepartment, setIsEditingDepartment] = useState(false);
+    
+    // store the originally selected department ID
     const [originalDepartment, setOriginalDepartment] = useState("");
+    
+    // store the confirmation checkbox status
     const [isConfirmed, setIsConfirmed] = useState(false);
 
+    // fetch all available departments from the backend
     const fetchDepartments = async () => {
         try {
             const departmentResponse = await axios.get(
                 "http://127.0.0.1:8000/api/departments/"
             );
 
+            // update the department list
             setDepartments(departmentResponse.data);
             
         } catch (error) {
@@ -34,6 +52,7 @@ function StudentProfile() {
         }
     };
 
+    // fetch the department already selected by the logged-in student
     const fetchStudentDepartment = async () => {
         try {
             const studentDepartmentResponse = await axios.get(
@@ -45,11 +64,15 @@ function StudentProfile() {
                 }
             );
 
+            // store the selected department ID
             setSelectedDepartment(studentDepartmentResponse.data.department);
+            // store the original department ID for comparison
             setOriginalDepartment(studentDepartmentResponse.data.department);
+            // indicate that the student already has a department
             setHasDepartment(true);
 
         } catch (error) {
+            // check whether the student has not selected a department
             if(error.response?.status === 404){
                 setSelectedDepartment("");
                 setHasDepartment(false);
@@ -60,17 +83,21 @@ function StudentProfile() {
         }
     };
 
+    // handle department submission and update
     const handleDepartmentSubmit = async () => {
+        // validate whether a department is selected
         if (!selectedDepartment){
             setDepartmentMessage("Please select a department.");
             return;
         }
 
+        // check whether the student selected the same department again
         if (hasDepartment && Number(selectedDepartment) === Number(originalDepartment)) {
             setDepartmentMessage("You have already selected this department.");
             return;
         }
 
+        // prepare department data to send to the backend
         const departmentData = {
             student: student.id,
             department: selectedDepartment
@@ -80,12 +107,14 @@ function StudentProfile() {
             
             let response;
 
+            // update the existing department using PUT
             if (hasDepartment){
                 response = await axios.put(
                     "http://127.0.0.1:8000/api/departments/student/department/",
                     departmentData
                 );
             } 
+            // save the department for the first time using POST
             else{
                 response = await axios.post(
                     "http://127.0.0.1:8000/api/departments/student/department/",
@@ -107,22 +136,27 @@ function StudentProfile() {
         }
     }
 
+    // fetch departments when the student profile page loads
     useEffect(() => {
         fetchDepartments();
         fetchStudentDepartment();
     }, []);
-    
+
+    // automatically clear the department message after 2 seconds
     useEffect(() => {
         if (departmentMessage) {
             const timer = setTimeout(() => {
                 setDepartmentMessage("");
             }, 2000);
 
+            // clear the timer when the message changes or component unmounts
             return () => clearTimeout(timer);
         }
     }, [departmentMessage])
 
+    // handle student logout
     const handleLogout = () => {
+        // remove student details from localStorage
         localStorage.removeItem('student');
         navigate("/login")
     }
