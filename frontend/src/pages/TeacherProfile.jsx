@@ -3,6 +3,11 @@ import '../styles/TeacherProfile.css';
 
 function TeacherProfile() {
 
+    const teacher = JSON.parse(localStorage.getItem("teacher") || "null");
+    const capitalize = (text) => {
+        return text?.charAt(0).toUpperCase() + text?.slice(1);
+    };
+
     return (
         <div className="teacher-dashboard">
 
@@ -19,7 +24,7 @@ function TeacherProfile() {
                         <i className="bi bi-person-fill"></i>
                     </div>
 
-                    <h5>Arun Kumar</h5>
+                    <h5>{capitalize(teacher.fullname)}</h5>
                     <p>Teacher</p>
                 </div>
 
@@ -53,12 +58,12 @@ function TeacherProfile() {
                 <header className="teacher-topbar">
                     <div>
                         <h4>Teacher Dashboard</h4>
-                        <p>Welcome back, Arun Kumar!</p>
+                        <p>Welcome back, {capitalize(teacher.fullname)}!</p>
                     </div>
 
                     <div className="topbar-user">
                         <i className="bi bi-person-circle"></i>
-                        <span>arun123</span>
+                        <span>{teacher.username}</span>
                     </div>
                 </header>
 
@@ -82,10 +87,10 @@ function TeacherProfile() {
                             </div>
 
                             <div className="profile-name">
-                                <h4>Arun Kumar</h4>
+                                <h4>{capitalize(teacher.fullname)}</h4>
                                 <p>
                                     <i className="bi bi-person-badge"></i>
-                                    arun123
+                                    {teacher.username}
                                 </p>
                             </div>
 
@@ -108,32 +113,32 @@ function TeacherProfile() {
 
                                 <div className="info-item">
                                     <label>Full Name</label>
-                                    <p>Arun Kumar</p>
+                                    <p>{capitalize(teacher.fullname)}</p>
                                 </div>
 
                                 <div className="info-item">
                                     <label>Username</label>
-                                    <p>arun123</p>
+                                    <p>{teacher.username}</p>
                                 </div>
 
                                 <div className="info-item">
                                     <label>Email Address</label>
-                                    <p>arun@gmail.com</p>
+                                    <p>{teacher.email}</p>
                                 </div>
 
                                 <div className="info-item">
                                     <label>Date of Birth</label>
-                                    <p>1995-05-15</p>
+                                    <p>{teacher.dob}</p>
                                 </div>
 
                                 <div className="info-item">
                                     <label>Gender</label>
-                                    <p>Male</p>
+                                    <p>{capitalize(teacher.gender)}</p>
                                 </div>
 
                                 <div className="info-item">
                                     <label>Teaching Subject</label>
-                                    <p>Mathematics</p>
+                                    <p>{capitalize(teacher.subject)}</p>
                                 </div>
 
                             </div>
