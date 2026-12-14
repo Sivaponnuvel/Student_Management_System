@@ -60,8 +60,14 @@ function Login() {
         navigate("/student/profile")
 
       } else {
-        // keep the teacher login behaviour
+        // store logged-in teacher details
+        localStorage.setItem('teacher', JSON.stringify(response.data.teacher));
+        
+        // show success message alert
         alert(response.data.message);
+
+        // Navigate to teacher profile
+        navigate("/teacher/profile")
       }
 
       // clear the form data after successful login
