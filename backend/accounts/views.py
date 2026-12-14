@@ -61,4 +61,14 @@ def teacher_login(request):
     if user.password != password:
         return Response({"message": "Invalid Password"}, status=status.HTTP_400_BAD_REQUEST)
 
-    return Response({"message": "Teacher Login Successful"}, status=status.HTTP_200_OK)
+    return Response({"message": "Teacher Login Successful",
+                     "teacher": {
+                         "id": user.id,
+                         "username": user.username,
+                         "fullname": user.fullname,
+                         "email": user.email,
+                         "dob": user.dob,
+                         "gender": user.gender,
+                         "subject": user.subject
+                     }
+                     }, status=status.HTTP_200_OK)
