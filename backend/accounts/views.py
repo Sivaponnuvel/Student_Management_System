@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from .serializers import RegisterSerializer, TeacherRegisterSerializer
+from .serializers import RegisterSerializer, TeacherRegisterSerializer, StudentListSerializer
 from .models import Register, TeacherRegister
 
 # Create your views here.
@@ -72,3 +72,12 @@ def teacher_login(request):
                          "subject": user.subject
                      }
                      }, status=status.HTTP_200_OK)
+
+@api_view(['GET'])
+def all_students(request):
+
+    students = Register.objects.all().order_by('id')
+
+    serializer = StudentListSerializer(students, many=True)
+
+    return Response(serializer.data, status=status.HTTP_200_OK)
