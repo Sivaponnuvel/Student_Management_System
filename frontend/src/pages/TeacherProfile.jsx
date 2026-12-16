@@ -5,40 +5,53 @@ import axios from 'axios';
 
 function TeacherProfile() {
 
+    // Navigate between pages
     const navigate = useNavigate();
 
+    // Store all student details fetched from the backend
     const [students, setStudents] = useState([]);
 
+    // Track the student data loading status
     const [isLoading, setIsLoading] = useState(true);
 
+    // Store API error messages
     const [error, setError] = useState("");
 
+    // Store the selected department for filtering students
     const [selectedDepartment, setSelectedDepartment] = useState("All");
 
+    // Get logged-in teacher details from localStorage
     const teacher = JSON.parse(localStorage.getItem("teacher") || "null");
+    // capitalize the first letter of a text
     const capitalize = (text) => {
         return text?.charAt(0).toUpperCase() + text?.slice(1);
     };
 
+    // Remove teacher details and navigate to the login page
     const handleLogout = () =>{
         localStorage.removeItem("teacher");
         navigate("/login")
     }
 
+    // Fetch all registered student details from the backend API
     useEffect(() => {
         const fetchStudents = async () => {
             try {
                 
+                // Send GET request to retrieve all students
                 const response = await axios.get("http://127.0.0.1:8000/api/teacher/students/");
 
+                // Store the fetched student details
                 setStudents(response.data);
 
             } catch (error) {
                 
+                // Display an error message if the API request fails
                 setError("Failed to fetch student details.");
 
             } finally {
                 
+                // Stop the loading state after the API request completes
                 setIsLoading(false);
             
             }
@@ -48,6 +61,7 @@ function TeacherProfile() {
         
     }, [])
 
+    // Filter students based on the selected department
     const filteredStudents = selectedDepartment === "All" ? students : students.filter((student) => student.department === selectedDepartment);
 
     return (
@@ -203,6 +217,7 @@ function TeacherProfile() {
                                 View all registered students and their department details.
                             </p>
 
+                            {/* Department Filter Dropdown */}
                             <div className='department-filter'>
 
                                 <label htmlFor="departmentFilter">
@@ -210,6 +225,7 @@ function TeacherProfile() {
                                     Filter by Department
                                 </label>
                                 
+                                {/* Select a department to filter the student list */}
                                 <select className='form-select' id="departmentFilter" value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)}>
                                     <option value="All">All Department</option>
                                     <option value="Science">Science</option>
@@ -234,6 +250,7 @@ function TeacherProfile() {
 
                                     <tbody>
 
+                                        {/* Show Loading Message While Fetching Students */}
                                         {isLoading && (
                                             <tr>
                                                 <td colSpan="5" className='text-center text-danger'>
@@ -242,6 +259,7 @@ function TeacherProfile() {
                                             </tr>
                                         )}
 
+                                        {/* Display Error Message If API Request Fails */}
                                         {!isLoading && error && (
                                             <tr>
                                                 <td colSpan="5" className='text-center text-danger'>
@@ -250,6 +268,7 @@ function TeacherProfile() {
                                             </tr>
                                         )}
 
+                                        {/* Display Message When No Matching Students Are Found */}
                                         {!isLoading && !error && filteredStudents.length === 0 &&(
                                             <tr>
                                                 <td colSpan="5" className='text-center'>
@@ -258,6 +277,7 @@ function TeacherProfile() {
                                             </tr>
                                         )}
 
+                                        {/* Display Filtered Student Details in Table Rows */}
                                         {!isLoading && !error && filteredStudents.map((student, index) => (
                                             <tr key={student.id}>
                                                 <td>{index + 1}</td>
