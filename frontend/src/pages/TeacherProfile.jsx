@@ -13,6 +13,8 @@ function TeacherProfile() {
 
     const [error, setError] = useState("");
 
+    const [selectedDepartment, setSelectedDepartment] = useState("All");
+
     const teacher = JSON.parse(localStorage.getItem("teacher") || "null");
     const capitalize = (text) => {
         return text?.charAt(0).toUpperCase() + text?.slice(1);
@@ -45,6 +47,8 @@ function TeacherProfile() {
         fetchStudents();
         
     }, [])
+
+    const filteredStudents = selectedDepartment === "All" ? students : students.filter((student) => student.department === selectedDepartment);
 
     return (
         <div className="teacher-dashboard">
