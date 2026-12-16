@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import '../styles/TeacherProfile.css';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 function TeacherProfile() {
 
@@ -21,6 +22,29 @@ function TeacherProfile() {
         localStorage.removeItem("teacher");
         navigate("/login")
     }
+
+    useEffect(() => {
+        const fetchStudents = async () => {
+            try {
+                
+                const response = await axios.get("http://127.0.0.1:8000/api/teacher/students/");
+
+                setStudents(response.data);
+
+            } catch (error) {
+                
+                setError("Failed to fetch student details.");
+
+            } finally {
+                
+                setIsLoading(false);
+            
+            }
+        };
+
+        fetchStudents();
+        
+    }, [])
 
     return (
         <div className="teacher-dashboard">
