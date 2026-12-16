@@ -1,10 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import '../styles/TeacherProfile.css';
 import { useNavigate } from 'react-router-dom';
 
 function TeacherProfile() {
 
     const navigate = useNavigate();
+
+    const [students, setStudents] = useState([]);
+
+    const [isLoading, setIsLoading] = useState(true);
+
+    const [error, setError] = useState("");
 
     const teacher = JSON.parse(localStorage.getItem("teacher") || "null");
     const capitalize = (text) => {
