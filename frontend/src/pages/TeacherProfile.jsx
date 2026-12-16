@@ -203,6 +203,22 @@ function TeacherProfile() {
                                 View all registered students and their department details.
                             </p>
 
+                            <div className='department-filter'>
+
+                                <label htmlFor="departmentFilter">
+                                    <i className="bi bi-funnel-fill"></i>
+                                    Filter by Department
+                                </label>
+                                
+                                <select className='form-select' id="departmentFilter" value={selectedDepartment} onChange={(e) => setSelectedDepartment(e.target.value)}>
+                                    <option value="All">All Department</option>
+                                    <option value="Science">Science</option>
+                                    <option value="Commerce">Commerce</option>
+                                    <option value="Arts">Arts</option>
+                                    <option value="Not Assigned">Not Assigned</option>
+                                </select>
+                            </div>
+
                             <div className="table-responsive">
                                 <table className="table table-hover align-middle">
 
@@ -234,7 +250,7 @@ function TeacherProfile() {
                                             </tr>
                                         )}
 
-                                        {!isLoading && !error && students.length === 0 &&(
+                                        {!isLoading && !error && filteredStudents.length === 0 &&(
                                             <tr>
                                                 <td colSpan="5" className='text-center'>
                                                     No students found.
@@ -242,7 +258,7 @@ function TeacherProfile() {
                                             </tr>
                                         )}
 
-                                        {!isLoading && !error && students.map((student, index) => (
+                                        {!isLoading && !error && filteredStudents.map((student, index) => (
                                             <tr key={student.id}>
                                                 <td>{index + 1}</td>
                                                 <td>{student.fullname}</td>
