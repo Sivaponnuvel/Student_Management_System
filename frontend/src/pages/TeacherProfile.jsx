@@ -213,29 +213,40 @@ function TeacherProfile() {
                                     </thead>
 
                                     <tbody>
-                                        <tr>
-                                            <td>1</td>
-                                            <td>Rahul Kumar</td>
-                                            <td>rahul123</td>
-                                            <td>rahul@gmail.com</td>
-                                            <td>Science</td>
-                                        </tr>
 
-                                        <tr>
-                                            <td>2</td>
-                                            <td>Priya</td>
-                                            <td>priya123</td>
-                                            <td>priya@gmail.com</td>
-                                            <td>Commerce</td>
-                                        </tr>
+                                        {isLoading && (
+                                            <tr>
+                                                <td colSpan="5" className='text-center text-danger'>
+                                                    Loading Students...
+                                                </td>
+                                            </tr>
+                                        )}
 
-                                        <tr>
-                                            <td>3</td>
-                                            <td>Vijay</td>
-                                            <td>vijay123</td>
-                                            <td>vijay@gmail.com</td>
-                                            <td>Arts</td>
-                                        </tr>
+                                        {!isLoading && error && (
+                                            <tr>
+                                                <td colSpan="5" className='text-center text-danger'>
+                                                    {error}
+                                                </td>
+                                            </tr>
+                                        )}
+
+                                        {!isLoading && !error && students.length === 0 &&(
+                                            <tr>
+                                                <td colSpan="5" className='text-center'>
+                                                    No students found.
+                                                </td>
+                                            </tr>
+                                        )}
+
+                                        {!isLoading && !error && students.map((student, index) => (
+                                            <tr key={student.id}>
+                                                <td>{index + 1}</td>
+                                                <td>{student.fullname}</td>
+                                                <td>{student.username}</td>
+                                                <td>{student.email}</td>
+                                                <td>{student.department}</td>
+                                            </tr>
+                                        ))}
                                     </tbody>
 
                                 </table>
